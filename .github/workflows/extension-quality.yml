@@ -1,0 +1,33 @@
+name: Extension quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Shellcheck scripts
+        run: shellcheck scripts/*.sh
+
+      - name: Validate compose file
+        run: docker compose config
+
+      - name: Install Shopware CLI
+        run: |
+          cp .env.example .env
+          make shopware-cli-install
+
+      - name: Validate extensions
+        run: make validate
+
+      - name: Build extension archives
+        run: make extension-build

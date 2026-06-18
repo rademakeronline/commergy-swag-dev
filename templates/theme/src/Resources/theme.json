@@ -1,0 +1,31 @@
+{
+  "name": "__THEME_NAME__",
+  "author": "__VENDOR__",
+  "views": [
+    "@Storefront",
+    "@Plugins",
+    "@__THEME_NAME__"
+  ],
+  "style": [
+    "app/storefront/src/scss/base.scss"
+  ],
+  "script": [
+    "app/storefront/dist/storefront/js/__THEME_TECHNICAL__"
+  ],
+  "asset": [
+    "app/storefront/src/assets"
+  ],
+  "previewMedia": "app/storefront/src/assets/preview.png",
+  "config": {
+    "fields": {
+      "sw-color-brand-primary": {
+        "label": {
+          "en-GB": "Primary color",
+          "de-DE": "Primärfarbe"
+        },
+        "type": "color",
+        "value": "#0b7285"
+      }
+    }
+  }
+}
