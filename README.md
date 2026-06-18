@@ -2,6 +2,17 @@
 
 Template for developing and testing Shopware 6 plugins and themes. It is a local development setup, not a production environment.
 
+## Usage Modes
+
+This repository has two intended modes:
+
+- Template maintenance: improve the shared Docker, Make, script, documentation and extension template foundation.
+- Project usage: create a new project from the template and commit customer-, plugin- or theme-specific code there.
+
+Do not develop long-lived customer extensions directly in the template repository. Create a project repository from the template first.
+
+See `docs/template-usage.md` for the recommended GitHub workflow and parallel project setup.
+
 ## Architecture
 
 Dockware is the primary runtime. Only `./custom/plugins` is bind-mounted into `/var/www/html/custom/plugins`; the Shopware core stays inside the pinned image. A local source mirror for IDE completion can be created with `make ide-sync`.
@@ -20,12 +31,24 @@ Git, Docker Engine/Desktop, Docker Compose v2, Make, curl, tar and unzip. Local 
 
 ## Quickstart
 
+For a project created from this template:
+
 ```bash
 git clone <repository-url>
 cd <repository>
 cp .env.example .env
 make doctor
 make init
+```
+
+For template maintainers:
+
+```bash
+git clone <template-repository-url>
+cd <template-repository>
+cp .env.example .env
+make doctor
+make smoke-test
 ```
 
 ## URLs And Credentials
@@ -43,6 +66,43 @@ Defaults from Dockware:
 ## Directory Structure
 
 Own extensions live in `custom/plugins`. Generated reports, dumps, build artifacts and IDE source mirrors are below `var/` and ignored by Git.
+
+## Template Repository Workflow
+
+Publish this repository as a GitHub template repository. New projects should be created from that template and get their own Git history, version pins, ports and extension code.
+
+Recommended template release flow:
+
+```bash
+make doctor
+make smoke-test
+make validate
+git status --short
+git tag v0.1.0
+git push origin main --tags
+```
+
+When a project was created from the template, update its `.env` before starting if another local project already uses the default ports.
+
+## Parallel Projects
+
+Multiple projects can run side by side. Each project needs a unique `COMPOSE_PROJECT_NAME` and unique published ports in its local `.env`.
+
+Example for a second local project:
+
+```dotenv
+COMPOSE_PROJECT_NAME=shopware-client-b
+HTTP_PORT=8090
+HTTPS_PORT=8453
+DB_PORT=3317
+SSH_PORT=2232
+MAILCATCHER_PORT=1090
+ADMINER_PORT=18091
+PIMPMYLOG_PORT=18092
+ADMIN_WATCH_PORT=5183
+STOREFRONT_WATCH_PORT=10008
+STOREFRONT_HMR_PORT=10009
+```
 
 ## Plugin Create, Install And Test
 
