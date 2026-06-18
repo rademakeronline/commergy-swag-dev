@@ -19,6 +19,7 @@ compose up -d
 "${SCRIPT_DIR}/wait-for-shopware.sh" 300
 rm -rf custom/plugins/DockwareSamplePlugin custom/plugins/SwagPlatformDemoData custom/plugins/.gitignore
 compose exec -T --user root "${SERVICE}" bash -lc "chown -R $(id -u):$(id -g) /var/www/html/custom/plugins" || true
+compose exec -T "${SERVICE}" bash -lc "mysql -h127.0.0.1 -uroot -proot shopware -e \"update sales_channel_domain set url='http://localhost:${HTTP_PORT:-8080}' where url like 'http://localhost%';\"" >/dev/null
 shopware_exec 'bin/console --version'
 shopware_exec 'bin/console plugin:refresh'
 shopware_exec 'bin/console cache:clear'
